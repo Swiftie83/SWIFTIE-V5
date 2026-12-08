@@ -468,11 +468,11 @@ table.re-table td{border-bottom:1px solid var(--pw-line)}
 
 <div class="view-toggle-container">
 <div class="toggle-wrapper">
-<button class="toggle-btn" id="btnComps" onclick="switchView('comps')">Swift Comps Collector</button>
-<button class="toggle-btn active" id="btnWholesale" onclick="switchView('wholesale')">Wholesale Flip</button>
+<button class="toggle-btn active" id="btnComps" onclick="switchView('comps')">Swift Comps Collector</button>
+<button class="toggle-btn" id="btnRepair" onclick="switchView('repair')">Repair Estimator</button>
+<button class="toggle-btn" id="btnWholesale" onclick="switchView('wholesale')">Wholesale Flip</button>
 <button class="toggle-btn" id="btnRental" onclick="switchView('rental')" style="display:none">Rental Property</button>
 <button class="toggle-btn" id="btnCreative" onclick="switchView('creative')" style="display:none">Creative Finance</button>
-<button class="toggle-btn" id="btnRepair" onclick="switchView('repair')">Repair Estimator</button>
 </div>
 </div>
 
@@ -1824,7 +1824,7 @@ c.appendChild(impRow);
    MASTER RESET clears only this key + the live forms; saved comps sessions,
    saved repair estimates, repair pricing and ARV-finder history are never touched.
 ================================================================ */
-const WS_KEY='swiftActiveWorkspace', DEFAULT_VIEW='wholesale';
+const WS_KEY='swiftActiveWorkspace', DEFAULT_VIEW='comps';
 let WS={v:1,fields:{},comps:null,arv:null,repair:null,repairAuto:false,view:DEFAULT_VIEW};
 let wsLock=true, wsT=null;
 const wsEsc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1927,6 +1927,8 @@ window.addEventListener('pagehide',()=>wsSave(true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)wsSave(true)});
 
 try{const raw=localStorage.getItem(WS_KEY);if(raw){const o=JSON.parse(raw);if(o&&o.v===1)WS=o}}catch(e){}
+// Always open on Swift Comps Collector, regardless of the previously saved tab.
+WS.view=DEFAULT_VIEW;
 wsApply();wsLock=false;wsSave(true);
 </script>
 
